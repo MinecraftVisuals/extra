@@ -9,7 +9,17 @@ jobs:
         with: {distribution: temurin, java-version: '21'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '9.4.1'}
-      - run: gradle build
-        working-directory: tiktok-main/TikTokChunkChanger/mod
+      - name: Build the mod
+        run: |
+          file=$(find . -name PunchMod.java | head -n 1)
+          if [ -z "$file" ]; then echo "PunchMod.java is not in the repo"; exit 1; fi
+          mod="${file%/src/main/java/*}"
+          echo "Building $mod"
+          gradle build -p "$mod"
+          mkdir out
+          cp "$mod"/build/libs/*.jar out/
       - uses: actions/upload-artifact@v4
-        with: {name: fabric-mod, path: TikTokChunkChanger/mod/build/libs/TikTokChunkChanger-1.21.11.jar}
+        with:
+          name: fabric-mod
+          path: out/*.jar
+          if-no-files-found: error
