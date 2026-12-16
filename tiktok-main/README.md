@@ -21,6 +21,7 @@ Creative and spectator mode take no damage. Stop clears any punches still waitin
 
 Is It Safe?
 Yes the project is totally open source so you can even go through the code if you want!
+https://www.virustotal.com/gui/file-analysis/NGE4ZDcwNDNiOWQ5YzMyYzVhYTZmOGU4YjU1ZWI1M2E6MTc5NzQwNjE3Ng==
 
 Enjoying My Mod?
 Please Star The Repo!
